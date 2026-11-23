@@ -561,5 +561,8 @@
   "contacts.addresses": "{{count}} addresses",
   "contacts.menu.focus": "Show on map",
   "contacts.menu.solo": "Show only this contact",
-  "contacts.menu.open": "Open in Contacts"
+  "contacts.menu.open": "Open in Contacts",
+  "contacts.filter.withAddress": "Show only contacts with an address",
+  "contacts.filter.all": "Show all contacts",
+  "contacts.noAddressMatch": "No contact has an address yet."
 }

@@ -561,5 +561,8 @@
   "contacts.addresses": "{{count}} 个地址",
   "contacts.menu.focus": "在地图上显示",
   "contacts.menu.solo": "只显示此联系人",
-  "contacts.menu.open": "在联系人中打开"
+  "contacts.menu.open": "在联系人中打开",
+  "contacts.filter.withAddress": "仅显示有地址的联系人",
+  "contacts.filter.all": "显示所有联系人",
+  "contacts.noAddressMatch": "还没有联系人有地址。"
 }

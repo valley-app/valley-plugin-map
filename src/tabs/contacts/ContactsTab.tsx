@@ -6,7 +6,7 @@ import { menuTarget, strings, useSetting } from '../shared/tree'
 import { uiText } from '../../localization'
 import type { ContactPlaceEntry } from '../../contactPlacesContract'
 import { CONTACT_PIN_COLOR, CONTACT_PIN_SOURCE, contactAddressLine, contactPinIcon, contactVisible } from '../../contactPins'
-import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Crosshair, Eye, EyeOff, MoreHorizontal, PinGlyph, Search, ValleyIcon, X } from '../../icons'
+import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Crosshair, Eye, EyeOff, MapPin, MoreHorizontal, PinGlyph, Search, ValleyIcon, X } from '../../icons'
 
 /** The contact's photo, else its initials on a disc in its group's colour. */
 const Avatar: FC<{ entry: ContactPlaceEntry }> = ({ entry }) => {
@@ -29,6 +29,7 @@ export const ContactsTab: FC = () => {
   const { store, snap } = useMap()
   const [allHidden, writeAllHidden] = useSetting<boolean>('contactsHidden', value => value === true)
   const [hidden, writeHidden] = useSetting<string[]>('hiddenContacts', strings)
+  const [addressOnly, writeAddressOnly] = useSetting<boolean>('contactsWithAddressOnly', value => value === true)
   const [query, setQuery] = React.useState('')
   const [open, setOpen] = React.useState<string[]>([])
   const [error, setError] = React.useState(false)
@@ -37,6 +38,8 @@ export const ContactsTab: FC = () => {
   const needle = query.trim().toLocaleLowerCase()
   const contacts = [...snap.contacts]
     .sort((a, b) => a.name.localeCompare(b.name, api.ui.language()))
+    // The pin button beside the eye lists only contacts with an address (23 Nov).
+    .filter(entry => !addressOnly || entry.places.length > 0)
     .filter(entry => !needle || [entry.name, entry.subtitle ?? '', ...entry.groups, ...entry.places.map(place => place.text)]
       .some(value => value.toLocaleLowerCase().includes(needle)))
   const located = (entry: ContactPlaceEntry): number => snap.contactPinList.filter(pin => pin.relPath === entry.id).length
@@ -78,6 +81,11 @@ export const ContactsTab: FC = () => {
       <div className="map-places-bar">
         <span className="panel-title map-places-bar-title">{uiText('contacts.title')}</span>
         <div className="panel-toolbar">
+          <button type="button" className={`panel-tool-btn${addressOnly ? ' active' : ''}`} disabled={!snap.contacts.length} aria-pressed={addressOnly}
+            title={uiText(addressOnly ? 'contacts.filter.all' : 'contacts.filter.withAddress')} aria-label={uiText(addressOnly ? 'contacts.filter.all' : 'contacts.filter.withAddress')}
+            onClick={() => save(writeAddressOnly(!addressOnly))}>
+            <MapPin />
+          </button>
           <button type="button" className={`panel-tool-btn${anyVisible ? '' : ' is-off'}`} disabled={!snap.contacts.length} aria-pressed={anyVisible}
             title={uiText(anyVisible ? 'contacts.eye.hideAll' : 'contacts.eye.showAll')} aria-label={uiText(anyVisible ? 'contacts.eye.hideAll' : 'contacts.eye.showAll')}
             onClick={toggleAll}>
@@ -103,7 +111,7 @@ export const ContactsTab: FC = () => {
       </div>
       {error && <p role="alert" className="settings-path-error">{uiText('places.folders.saveError')}</p>}
       {!snap.contacts.length && <div className="map-empty">{uiText('contacts.empty')}</div>}
-      {snap.contacts.length > 0 && !contacts.length && <div className="map-empty">{uiText('contacts.noMatch')}</div>}
+      {snap.contacts.length > 0 && !contacts.length && <div className="map-empty">{uiText(addressOnly && !needle ? 'contacts.noAddressMatch' : 'contacts.noMatch')}</div>}
       <div className="map-place-tree map-contact-list" role="list" aria-label={uiText('contacts.title')}>
         {contacts.flatMap(entry => {
           const count = located(entry)

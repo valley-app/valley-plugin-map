@@ -528,6 +528,16 @@
         "default": []
       },
       {
+        "key": "contactsWithAddressOnly",
+        "label": "Contacts tab lists only contacts with an address",
+        "type": "custom",
+        "settingsVisible": false,
+        "schema": {
+          "type": "boolean"
+        },
+        "default": false
+      },
+      {
         "key": "contactsHidden",
         "label": "All contacts hidden on the map",
         "type": "custom",
