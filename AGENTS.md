@@ -38,3 +38,38 @@
 - The map's click card and the sidebar's place card (17 Nov): coordinates and address copy on a click (`CopyText`: the copy glyph turns into a check). The click card has Directions beside Save place: `store.directionsTo` makes the point the picked result and the destination of a fresh route from the current location, and the left sidebar opens on the Search tab.
 - Contacts tab (18 Nov): Map consumes the optional `contacts.places` extension (`src/contactPlacesContract.ts`, byte-identical with the Contacts repository's copy; every new key optional). While Contacts provides it the sidebar shows a Contacts tab (people icon) after Map pins: a 38px CONTACTS bar (a map-pin button beside the eye that lists only contacts with an address, hidden setting `contactsWithAddressOnly`, highlighted while on (23 Nov); master eye `contactsHidden`; expand/collapse all), the shared search row, then every contact sorted by name, with or without an address: avatar (realm cover, else initials on the first group's colour), name, one sub-line (the address, "N addresses", "No address" or "Not located yet"), eye (`hiddenContacts`; disabled without an address) and ⋯ (Show on map, Show only this contact, Open in Contacts). A contact whose eye is closed or that has no located address is greyed out; a contact with several addresses opens to list them. Click shows it on the map, double click opens it in Contacts. Contact pins join the note-source marker layer (`pushSourcePins`, sourceId `contacts:<index>`, glyph from the label: home, briefcase, school, else person); picked coordinates are used as they are and typed addresses go through Map's own background geocoder (`update(..., extra)`), never a geocoder of Contacts. Snapshots are bounded and checked in `normalizeContactEntries`. The tab wears the Contacts plugin's own icon, sent as the contract's optional `icon` (`normalizeContactsIcon`), never a copy drawn in Map; a contact's sub-line names what each address is (`Home · Farnweg 3`, or `Home · Work` for several, `contactAddressLine`) (18 Nov). An address may carry its label's `color` and `iconSvg` (19 Nov): Map checks the colour, sanitizes the SVG again with `sanitizePinSvg` and draws the pin and the sidebar badge with them, else the contact's group colour and the glyph its label suggests.
 - The sidebar tab is the left sidebar's own state (18 Nov): a host restore of the Map page or right-sidebar surface (the host resumes each surface's saved state when it mounts again) never applies `panelTab`; only the left sidebar's own state does. The page's saved state can be minutes old, and applying it took the sidebar back to Search whenever the page mounted.
+
+## Decisions
+
+- Map file-format support lives entirely in this repository (implementation, dependencies, tests, runtime builds), without changing Valley core, the SDK, release locks or realms unless explicitly requested.
+- Plugin data handed to MapLibre (or any library loaded in a surface document) is cloned into that surface's realm first; cross-realm objects fail its worker transfer. Verify map file views in the real app, not only the single-realm render harness.
+
+### Sidebar and Properties
+
+- The left sidebar hides source groups with zero note pins; their definitions stay in Map pins settings, and hiding empty rows never deletes saved sources.
+- The Favourite Places header + button stays visible without hover; its styles override the hover-only list-row action rule. The Favourite Places edit action opens its inline sidebar editor.
+- Properties uses read-only Markdown Info label/value rows for places, routes and pin sources, with no forms, buttons or cards. It includes the current map provider, map data, map engine, geocoding, routing and elevation services, using the live map style.
+
+### Appearance and style
+
+- Appearance is separate from map style and defaults to System. One sun/moon control directly above Layers toggles only Light ↔ Dark from the resolved appearance; System exists only in the right-sidebar Map mode dropdown, and both show the same mode.
+- At the top of the right sidebar: a System/Light/Dark Map mode dropdown, then Map style, above Name. System follows Valley's effective appearance (the sandbox document's `color-scheme`, footer override included), not the device; saved explicit modes stay independent.
+- Style choices are Streets and Satellite, plus Navigation and Outdoors when Mapbox is active; appearance modes are never listed as layers.
+
+### Header, footer and providers
+
+- The header shows coordinates once, without a reverse-geocoded address or a duplicate beside the actions menu. On the map page the footer's Coordinates and Address describe that same header point (the map centre), never the selected place.
+- Provider and saved-account selection has its own right-sidebar icon tabs, separate ones for Mapbox and OpenRouteService (never a generic person icon), and accounts are never listed as layers. Map/search and routing/elevation account choices stay independent: changing maps never replaces a selected router. Distinguish OpenRouteService routing from OpenRouter AI before testing credentials.
+- The selected account and its picker options show the account title with the saved email in smaller, theme-muted text directly below, never joined on one line; Map settings use the same display.
+- The provider usage description sits above its controls, followed by Change: and a Manage Accounts button. The description and Change label align with the provider rows' horizontal padding; Manage Accounts aligns to the dropdown's right edge with space between label and button.
+
+### Pin sources
+
+- Example sets exercise both filename and property titles across address/coordinate modes and folder/whole-realm scope, including fallbacks and varied popup fields. Whole realm is the empty folder scope; the folder filter is never hidden under Advanced.
+
+### Embeds and code blocks
+
+- Embed and Codeblock settings use distinct valid SVG icons.
+- Embedded maps let ordinary wheel and trackpad scrolling move the note without zooming the map, and stay interactive: drag-to-pan and visible zoom controls work before and after scrolling.
+- Embed and code-block zoom controls reuse the main map's round Valley buttons and Plus/Minus glyphs, never the default MapLibre control styling.
+- Verify embeds through the real sandbox code-block lifecycle while scrolling; an isolated map-engine snapshot test does not show that the installed embed stays visible.
