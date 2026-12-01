@@ -6,7 +6,7 @@ import { menuTarget, strings, useSetting } from '../shared/tree'
 import { uiText } from '../../localization'
 import type { ContactPlaceEntry } from '../../contactPlacesContract'
 import { CONTACT_PIN_COLOR, CONTACT_PIN_SOURCE, contactAddressLine, contactPinIcon, contactVisible } from '../../contactPins'
-import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Crosshair, Eye, EyeOff, MapPin, MoreHorizontal, PinGlyph, Search, ValleyIcon, X } from '../../icons'
+import { ChevronRight, ChevronsDownUp, ChevronsUpDown, Crosshair, Eye, EyeOff, FilterPin, MoreHorizontal, PinGlyph, Search, ValleyIcon, X } from '../../icons'
 
 /** The contact's photo, else its initials on a disc in its group's colour. */
 const Avatar: FC<{ entry: ContactPlaceEntry }> = ({ entry }) => {
@@ -84,7 +84,7 @@ export const ContactsTab: FC = () => {
           <button type="button" className={`panel-tool-btn${addressOnly ? ' active' : ''}`} disabled={!snap.contacts.length} aria-pressed={addressOnly}
             title={uiText(addressOnly ? 'contacts.filter.all' : 'contacts.filter.withAddress')} aria-label={uiText(addressOnly ? 'contacts.filter.all' : 'contacts.filter.withAddress')}
             onClick={() => save(writeAddressOnly(!addressOnly))}>
-            <MapPin />
+            <FilterPin />
           </button>
           <button type="button" className={`panel-tool-btn${anyVisible ? '' : ' is-off'}`} disabled={!snap.contacts.length} aria-pressed={anyVisible}
             title={uiText(anyVisible ? 'contacts.eye.hideAll' : 'contacts.eye.showAll')} aria-label={uiText(anyVisible ? 'contacts.eye.hideAll' : 'contacts.eye.showAll')}

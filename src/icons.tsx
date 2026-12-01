@@ -51,6 +51,10 @@ const FilledSvg = (props: IconProps & { viewBox: string; children: ReactNode }):
     props.children
   )
 
+export const FilterPin = (p: IconProps): ReactElement => (
+  <Svg {...p}><path d="M3 4h14l-5.5 6.5V17l-3 1.5v-8L3 4Z" /><path d="M22 15.5c0 3-4 6-4 6s-4-3-4-6a4 4 0 0 1 8 0Z" /><circle cx="18" cy="15.5" r="1" /></Svg>
+)
+
 export const MapPin = (p: IconProps): ReactElement => (
   <Svg {...p}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></Svg>
 )
