@@ -46,7 +46,7 @@ const Time: FC<{ time: MapSidebarTime; strong?: boolean }> = ({ time, strong }) 
 
 /**
  * The connection line between departure and arrival, broken at every change: each ride is its own
- * stretch with a dot at both ends, so a change station shows two dots with a gap between them. The
+ * stretch with a dot at both ends, so a change station shows two dots joined by a dimmed line. The
  * stretches are as long as their share of the time when the provider says where the changes fall.
  */
 const Track: FC<{ changes: number; stops?: number[] }> = ({ changes, stops }) => {

@@ -117,11 +117,12 @@ const CSS = `
 .map-journey-time { display:inline-flex; align-items:baseline; gap:4px; font-size:0.78125rem; font-variant-numeric:tabular-nums; color:var(--text-color); }
 .map-journey-time.is-strong { font-size:0.875rem; font-weight:700; }
 .map-journey-late { font-size:0.6875rem; font-weight:600; color:var(--tint-red-text, #b91c1c); }
-/* One stretch per ride, a dot at both ends; the gap between two stretches is the change. */
-.map-journey-track { flex:1; display:flex; align-items:center; gap:4px; min-width:0; height:10px; }
-.map-journey-track-leg { flex:1 1 0; display:flex; align-items:center; min-width:20px; }
-.map-journey-track-line { flex:1; height:2px; margin:0 -1px; background:var(--text-secondary); }
-.map-journey-track-dot { flex:none; width:8px; height:8px; border-radius:50%; background:var(--text-color); }
+/* One stretch per ride, a dot at both ends; the dimmed line between two stretches is the change. */
+.map-journey-track { --track-line:var(--text-secondary); isolation:isolate; flex:1; display:flex; align-items:center; gap:4px; min-width:0; height:10px; }
+.map-journey-track-leg { position:relative; flex:1 1 0; display:flex; align-items:center; min-width:20px; }
+.map-journey-track-line { flex:1; height:2px; margin:0 -1px; background:var(--track-line); }
+.map-journey-track-leg + .map-journey-track-leg::before { content:''; position:absolute; inset-block:0; right:calc(100% - 1px); width:6px; height:2px; margin-block:auto; background:color-mix(in srgb, var(--track-line) 40%, transparent); }
+.map-journey-track-dot { position:relative; z-index:1; flex:none; width:8px; height:8px; border-radius:50%; background:var(--text-color); }
 .map-journey-meta { display:flex; align-items:center; gap:8px; font-size:0.71875rem; color:var(--text-secondary); }
 .map-journey-duration { margin-left:auto; font-variant-numeric:tabular-nums; }
 .map-journey-warn { color:var(--tint-red-text, #b91c1c); font-weight:600; }
@@ -277,7 +278,8 @@ const CSS = `
 .is-sbb .map-journey-time { color:var(--sbb-text); }
 .is-sbb .map-journey-time.is-strong { font-size:0.875rem; font-weight:700; }
 .is-sbb .map-journey-late, .is-sbb .map-journey-warn { color:var(--sbb-late); }
-.is-sbb .map-journey-track-line { height:1.5px; background:var(--sbb-text); }
+.is-sbb .map-journey-track { --track-line:var(--sbb-text); }
+.is-sbb .map-journey-track-line, .is-sbb .map-journey-track-leg + .map-journey-track-leg::before { height:1.5px; }
 .is-sbb .map-journey-track-dot { background:var(--sbb-text); }
 .is-sbb .map-journey-meta { color:var(--sbb-text); font-size:0.75rem; }
 .is-sbb .map-journey-duration { color:var(--sbb-text); }
