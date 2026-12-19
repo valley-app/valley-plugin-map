@@ -1,0 +1,78 @@
+{
+  "realm": "preview",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "shots": [
+    {
+      "name": "pins",
+      "alt": "Map page of a small lakeside town with coloured pins for clients, suppliers, lunch spots and photo spots taken from note properties, and the Map pins sidebar listing the four sources with the six clients unfolded",
+      "steps": [
+        "key:Escape",
+        "close:",
+        "open:map",
+        "side:map",
+        "wait:1500",
+        "click:map|.map-tab|Map pins|left_sidebar",
+        "dclick:map|.map-row|Clients|left_sidebar",
+        "peval:map|(()=>{const r=[...document.querySelectorAll('.map-row')].find(r=>r.textContent.includes('Clients'));if(r&&r.getAttribute('aria-expanded')==='false')r.click();return !!r})()|left_sidebar",
+        "wait:3000",
+        "blur:map|main_workspace",
+        "wait:1500"
+      ]
+    },
+    {
+      "name": "route",
+      "alt": "A saved walking route from the studio past the library to Pier 7 drawn on the map, the route folders in the left sidebar and the route planner on the right with travel time, distance, waypoints and the elevation profile",
+      "steps": [
+        "key:Escape",
+        "close:",
+        "open:map",
+        "side:map",
+        "wait:1500",
+        "click:map|.map-tab|Favourite routes|left_sidebar",
+        "click:map|.map-row|Studio to Pier 7|left_sidebar",
+        "wait:2500",
+        "right:map",
+        "wait:1500",
+        "click:map|.map-segment-btn|Bike|right_sidebar",
+        "wait:2500",
+        "click:map|.map-segment-btn|Walk|right_sidebar",
+        "wait:3500",
+        "blur:map|main_workspace",
+        "wait:1500"
+      ]
+    },
+    {
+      "name": "track",
+      "alt": "A GPX file of a run around the lake opened in its own map view, the recorded track drawn over the town",
+      "steps": [
+        "key:Escape",
+        "close:",
+        "cmd:file:open|{\"path\":\"Routes/Lake loop run.gpx\"}",
+        "wait:6000",
+        "wait:1500"
+      ]
+    },
+    {
+      "name": "embed",
+      "alt": "A meeting note with a live map of Pier 7 from a map code block and the walking route from a GPX file embedded below it",
+      "steps": [
+        "key:Escape",
+        "close:",
+        "cmd:file:open|{\"path\":\"Routes/Quay festival.geojson\"}",
+        "wait:2500",
+        "cmd:file:open|{\"path\":\"Meetings/Pier 7 site visit.md\"}",
+        "wait:6000",
+        "eval:(()=>{const b=document.querySelector('.md-body');if(b)b.scrollTop=175;return !!b})()",
+        "wait:8000"
+      ]
+    }
+  ]
+}
