@@ -710,7 +710,7 @@ button.map-place-sub, button.map-place-coords { align-self:flex-start; }
 .map-btn svg { width:14px; height:14px; }
 .map-btn:hover:not(:disabled) { background:var(--hover-bg); }
 .map-btn:disabled { opacity:.5; cursor:not-allowed; }
-.map-btn-primary { background:var(--accent-color); border-color:var(--accent-color); color:#fff; }
+.map-btn-primary { background:var(--accent-color); border-color:var(--accent-color); color:var(--accent-button-text, #fff); }
 .map-btn-primary:hover:not(:disabled) { filter:brightness(1.05); background:var(--accent-color); }
 
 /* ---- planner (right sidebar) --------------------------------------- */
@@ -816,7 +816,7 @@ button.map-place-sub, button.map-place-coords { align-self:flex-start; }
 /* ---- waypoint marker (on the map) ---------------------------------- */
 .map-wp-marker { width:24px; height:24px; border-radius:50%;
   background:var(--accent-color, #2563eb); border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.35);
-  display:grid; place-items:center; cursor:default; color:#fff; font-size:0.6875rem; font-weight:700; }
+  display:grid; place-items:center; cursor:default; color:var(--accent-button-text, #fff); font-size:0.6875rem; font-weight:700; }
 
 /* ---- note-pin marker + hover popup (on the map) -------------------- */
 .map-note-marker { width:26px; height:34px; cursor:pointer; line-height:0;
@@ -980,7 +980,7 @@ button.map-place-sub, button.map-place-coords { align-self:flex-start; }
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
 .map-search-marker svg { width:100%; height:100%; display:block;
   fill:var(--accent-color, #2563eb); stroke:#fff; stroke-width:1.5; }
-.map-search-marker svg circle { fill:#fff; stroke:none; }
+.map-search-marker svg circle { fill:var(--accent-button-text, #fff); stroke:none; }
 
 /* ---- reading-view embed -------------------------------------------- */
 .map-embed { position:relative; width:100%; height:280px; border-radius:10px; overflow:hidden;
