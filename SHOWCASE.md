@@ -1,5 +1,7 @@
 # Map
 
+## Notes, places and routes on one map
+
 Put your notes, places and routes on an interactive map: pins from note properties, a route planner with an elevation profile, GPX, KML and GeoJSON files, and live maps inside your notes.
 
 ![Map page of a small lakeside town with coloured pins for clients, suppliers, lunch spots and photo spots taken from note properties, and the Map pins sidebar listing the four sources with the six clients unfolded](gallery/dark/pins.png)
